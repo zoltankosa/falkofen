@@ -91,6 +91,7 @@ ${site.draft ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canoni
 ${body[k]}
 </main>
 <footer><div class="wrap split"><div><a class="logo" href="${href('home')}">${mark}<span>falkofen</span></a><p>${u.footer}</p>${langs}</div><nav aria-label="${u.footNav}"><ul class="foot">${footLinks}</ul></nav></div></footer>
+<dialog id="gallery" aria-label="${u.gallery}" data-zoom="${u.zoom}"><div class="track" tabindex="-1"></div><p class="count" aria-live="polite"></p>${[['close', 'M5 5l14 14M19 5L5 19'], ['prev', 'M15 4l-8 8 8 8'], ['next', 'M9 4l8 8-8 8']].map(([n, d]) => `<button type="button" class="${n}" aria-label="${u[n]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`).join('')}</dialog>
 <script src="${up}site.js"></script>
 </body>
 </html>

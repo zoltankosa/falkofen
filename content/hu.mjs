@@ -6,7 +6,7 @@ export default {
   },
   nav: { stove: 'Cserépkályha', fireplace: 'Kandalló', care: 'Felújítás', refs: 'Referenciák', styles: 'Stílusok', about: 'Rólunk', contact: 'Kapcsolat' },
   ui: {
-    skip: 'Ugrás a tartalomra', menu: 'Menü', mainNav: 'Főmenü', footNav: 'Lábléc menü', langNav: 'Nyelv', cta: 'Konzultációt kérek', more: 'Részletek',
+    skip: 'Ugrás a tartalomra', menu: 'Menü', mainNav: 'Főmenü', footNav: 'Lábléc menü', gallery: 'Képgaléria', zoom: 'Nagyítás', close: 'Bezárás', prev: 'Előző kép', next: 'Következő kép', langNav: 'Nyelv', cta: 'Konzultációt kérek', more: 'Részletek',
     photo: 'Gyártói referenciafotó', tbd: 'Hamarosan', faq: 'Gyakori kérdések', imprint: 'Impresszum', privacy: 'Adatvédelem',
     phone: 'Telefon', email: 'E-mail', city: 'Telephely',
     band: 'Beszéljük meg, milyen kályha illik az otthonához.',
