@@ -8,7 +8,7 @@ export const site = {
   formEmail: '',          // ide érkeznek a konzultációkérések
   contacts: [
     { key: 'hu', phone: '', email: '', city: '' },
-    { key: 'ro', phone: '', email: '', city: '' },
+    { key: 'ro', phone: '+40 774 496 146', email: 'ardoceramika@gmail.com', city: '' },
     { key: 'int', phone: '', email: '', city: '' },
   ],
 };

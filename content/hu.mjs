@@ -2,11 +2,11 @@ export default {
   lang: 'hu', label: 'Magyar',
   pages: {
     home: 'index', stove: 'cserepkalyha', fireplace: 'kandallo', care: 'felujitas-karbantartas',
-    styles: 'stilusok', about: 'rolunk', contact: 'kapcsolat', imprint: 'impresszum', privacy: 'adatvedelem',
+    refs: 'referenciak', styles: 'stilusok', about: 'rolunk', contact: 'kapcsolat', imprint: 'impresszum', privacy: 'adatvedelem',
   },
-  nav: { stove: 'Cserépkályha', fireplace: 'Kandalló', care: 'Felújítás', styles: 'Stílusok', about: 'Rólunk', contact: 'Kapcsolat' },
+  nav: { stove: 'Cserépkályha', fireplace: 'Kandalló', care: 'Felújítás', refs: 'Referenciák', styles: 'Stílusok', about: 'Rólunk', contact: 'Kapcsolat' },
   ui: {
-    skip: 'Ugrás a tartalomra', menu: 'Menü', mainNav: 'Főmenü', langNav: 'Nyelv', cta: 'Konzultációt kérek', more: 'Részletek',
+    skip: 'Ugrás a tartalomra', menu: 'Menü', mainNav: 'Főmenü', footNav: 'Lábléc menü', langNav: 'Nyelv', cta: 'Konzultációt kérek', more: 'Részletek',
     photo: 'Gyártói referenciafotó', tbd: 'Hamarosan', faq: 'Gyakori kérdések', imprint: 'Impresszum', privacy: 'Adatvédelem',
     phone: 'Telefon', email: 'E-mail', city: 'Telephely',
     band: 'Beszéljük meg, milyen kályha illik az otthonához.',
@@ -21,7 +21,7 @@ export default {
       ['Tervezés', '3D-ben megtervezzük a kiválasztott csempékkel vagy burkolattal, és átlátható árajánlatot adunk.'],
       ['Építés', 'A jóváhagyott terv és a szerződés alapján megépítjük, a végén pedig rendet hagyunk magunk után.'],
       ['Első begyújtás', 'Együtt gyújtunk be. Elmagyarázzuk a kiszárítást és a helyes fűtést.'],
-      ['Karbantartás', 'Az átadás után is számíthat ránk: ellenőrizzük és karbantartjuk a tűzteret.'],
+      ['Garancia és karbantartás', 'Az átadás után is számíthat ránk: 5 év garanciát vállalunk, ellenőrizzük és karbantartjuk a kályhát.'],
     ],
   },
   home: {
@@ -36,7 +36,8 @@ export default {
       ['care', 'kek-viragos-reszlet', 'Felújítás és karbantartás', 'Régi kályhák átrakása, javítása és rendszeres ellenőrzése.', 'Fehér csempék kék virágmintával, közelről'],
     ],
     heritageTitle: 'Erdélyből és Bécsből hozott mesterség',
-    heritage: 'Családunkban hagyomány a kályhásság. Az egyik szál Erdélybe, a másik Bécsbe vezet. Ezt a tudást visszük tovább mai tervezéssel, tiszta formákkal és pontos kivitelezéssel. Erdélyi csapatunk eddig több mint 150 kályhát épített.',
+    heritage: 'Családunkban hagyomány a kályhásság. Bécsben 75, Erdélyben 50, Magyarországon 30 éve kezdődött. Ezt a tudást visszük tovább mai tervezéssel, tiszta formákkal és pontos kivitelezéssel. Erdélyi csapatunk eddig több mint 150 kályhát épített.',
+    refsTitle: 'Munkáinkból', refsLink: 'Mind a 30 referencia', refs: ['023', '017', '016'],
     planTitle: 'Előbb a terv, aztán a tégla',
     plan: 'Minden kályhát a helyiséghez, a kéményhez és az Ön szokásaihoz tervezünk. A 3D-terven már az építés előtt látja az arányokat, a csempét és a színeket.',
     planAlt: 'Kályha méretezett homlokrajza',
@@ -79,6 +80,14 @@ export default {
     signs: ['Füstöl vagy nehezen indul a tűz.', 'Repedés vagy mozgó csempe látszik.', 'A korábbinál több fa kell ugyanahhoz a meleghez.', 'Nem zár jól az ajtó.', 'Évek óta senki nem nézte át.'],
     warn: 'Ha füstöt érez a szobában vagy megszólal a szén-monoxid-érzékelő, ne fűtsön tovább. Szellőztessen, menjen ki a szabadba, és hívja a 112-t.',
   },
+  refs: {
+    title: 'Referenciák – Falkofen', desc: 'Harminc általunk épített cserépkályha és kandalló képekben.',
+    h1: 'Referenciák', lead: 'Harminc válogatott kályha és kandalló, amelyet mi építettünk.',
+    groups: [
+      ['Modern', [['016', 'Piros, hengeres kályha'], ['023', 'Kékesszürke csempés kályha fapaddal és fatárolóval'], ['019', 'Fehér, karcsú kályha sötét kőpadlón'], ['053', 'Magas, sima bézs kályha égő tűzzel'], ['015', 'Türkizzöld mázas kályha'], ['074', 'Fekete-fehér csíkos sarokkályha padkával'], ['066', 'Fehér kályha függőleges fekete sávval'], ['046', 'Széles, világos kályha fekete csíkkal'], ['022', 'Íves kandalló beépített ülőhellyel'], ['047', 'Világos kályha két sötét csempesávval'], ['028', 'Lépcsőzetes, világos kályha padkával'], ['054', 'Kandalló kétszínű falazattal']]],
+      ['Klasszikus', [['017', 'Kobaltkék kályha hengeres felsőrésszel'], ['032', 'Zöld, tálas csempés kályha'], ['020', 'Bézs kályha hengeres, koronás felsőrésszel'], ['037', 'Sötétzöld, kétszintes kályha'], ['056', 'Zöld kályha padkával és sütővel'], ['027', 'Magas, sötétzöld tálas kályha'], ['021', 'Törtfehér, klasszikus sarokkályha'], ['006', 'Fehér kályha zöld párkányokkal'], ['009', 'Zöld sarokkályha barna párkánnyal és padkával'], ['026', 'Fehér, tálas csempés kályha zöld szegéllyel'], ['043', 'Téglavörös, tálas csempés kályha'], ['039', 'Mézbarna kályha padkával'], ['035', 'Fehér, magas kályha égő tűzzel'], ['031', 'Szürkészöld sarokkandalló padkával'], ['062', 'Fehér kályha barna párkányokkal'], ['010', 'Bézs sarokkandalló széles padkával'], ['067', 'Fehér, tálas csempés kályha nappaliban'], ['073', 'Sötétbarna, háromszintes kályha']]],
+    ],
+  },
   styles: {
     title: 'Stílusok – Falkofen', desc: 'Kályhák és csempék: modern, klasszikus és mintás megoldások ötletnek.',
     h1: 'Stílusok', lead: 'Ötletek a saját kályhájához. A képek csempegyártók referenciafotói, nem a mi munkáink.',
@@ -90,11 +99,11 @@ export default {
   },
   about: {
     title: 'Rólunk – Falkofen', desc: 'Családi kályhás hagyomány Erdélyből és Bécsből.',
-    h1: 'Egy mesterség, két vidék', lead: 'Családunkban hagyomány a kályhásság. Gyökerei Erdélybe és Bécsbe vezetnek.',
-    body: ['Erdélyben a kályha a ház szíve: főz, melegít, és köré gyűlik a család. Bécsben a hafnerek, a kályhások a 13. század óta ismertek, és a cserépkályhát a szoba díszévé emelték.', 'A Falkofen ebből a két örökségből indul. A formáink egyszerűek, a terveink pontosak, a szerkezet pedig azt a rendet követi, amely régóta működik.', 'Erdélyi csapatunk hét éve tervez és épít cserépkályhákat és kandallókat a helyszínen, és régi kályhákat is javít, átrak és felújít. A kályhát az építés előtt méretező programmal is ellenőrzi, hogy jól húzzon és kifűtse a szobát.'],
-    facts: [['150+', 'kályhát épített eddig erdélyi csapatunk'], ['7 év', 'tapasztalat az erdélyi csapatnál']],
+    h1: 'Egy mesterség, három vidék', lead: 'Családunkban hagyomány a kályhásság. Bécsben 75, Erdélyben 50, Magyarországon 30 éves múltra tekint vissza.',
+    body: ['Erdélyben a kályha a ház szíve: főz, melegít, és köré gyűlik a család. Bécsben a hafnerek, a kályhások a 13. század óta ismertek, és a cserépkályhát a szoba díszévé emelték.', 'A Falkofen ebből az örökségből indul. A formáink egyszerűek, a terveink pontosak, a szerkezet pedig azt a rendet követi, amely régóta működik.', 'Erdélyi csapatunk eddig több mint 150 kályhát épített, és régieket is javít, átrak és felújít. A kályhát az építés előtt méretező programmal is ellenőrzi, hogy jól húzzon és kifűtse a szobát.'],
+    facts: [['75 év', 'kályhás hagyomány Bécsben'], ['50 év', 'kályhás hagyomány Erdélyben'], ['30 év', 'kályhás hagyomány Magyarországon']],
     valuesTitle: 'Amihez tartjuk magunkat',
-    values: [['Pontosság', 'Felmérünk, megtervezzük, és csak utána építünk.'], ['Őszinteség', 'Akkor is szólunk, ha az elképzelés nem fog jól működni.'], ['Átlátható ár', 'Részletes ajánlatot kap, mielőtt bármit aláírna.'], ['Folytonosság', 'Az első konzultációtól a karbantartásig ugyanazokhoz fordulhat.']],
+    values: [['Pontosság', 'Felmérünk, megtervezzük, és csak utána építünk.'], ['Őszinteség', 'Akkor is szólunk, ha az elképzelés nem fog jól működni.'], ['Átlátható ár', 'Részletes ajánlatot kap, mielőtt bármit aláírna.'], ['5 év garancia', 'Minden általunk épített cserépkályhára és kandallóra 5 év garanciát vállalunk.']],
     img: 'zold-nappali', alt: 'Zöld csempés kályha nagy ablakos nappaliban',
   },
   contact: {

@@ -34,6 +34,8 @@ function render(t) {
   const href = k => t.pages[k] + '.html';
   const img = (f, alt, eager, sizes = '(min-width:800px) 50vw, 100vw') => { const [w, h] = size(f), [kw] = size(f + '-k'); return `<img src="${up}img/${f}.jpg" srcset="${up}img/${f}-k.jpg ${kw}w, ${up}img/${f}.jpg ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`; };
   const fig = (f, alt, cap = '', eager, sizes) => !site.photos ? drawing(f) : `<figure>${img(f, alt, eager, sizes)}<figcaption>${cap ? `<span>${esc(cap)}</span>` : ''}<small>${esc(u.photo)}: ${credit[f]}</small></figcaption></figure>`;
+  const ref = (f, cap) => { const [w, h] = size('ref/' + f); return `<figure><img src="${up}img/ref/${f}.jpg" width="${w}" height="${h}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`; };
+  const refCap = Object.fromEntries(t.refs.groups.flatMap(([, g]) => g));
   const band = `<section class="band"><div class="wrap split"><h2>${u.band}</h2><div><p>${u.bandText}</p><a class="btn inv" href="${href('contact')}">${u.cta}</a></div></div></section>`;
   const process = `<section class="wrap"><h2>${t.process.title}</h2><ol class="steps">${t.process.steps.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></section>`;
   const head = p => `<section class="wrap split top"><h1>${p.h1}</h1><p class="lead">${p.lead}</p></section>`;
@@ -47,11 +49,13 @@ function render(t) {
 <div class="wide">${fig('kekeszold-lepcso', h.heroAlt, '', true, '100vw')}</div>
 <section class="wrap"><h2>${h.servicesTitle}</h2><div class="cards">${h.services.map(([k, i, n, d, alt]) => `<article>${fig(i, alt, '', false, '(min-width:800px) 33vw, 100vw')}<h3><a href="${href(k)}">${n}</a></h3><p>${d}</p></article>`).join('')}</div></section>
 <section class="black"><div class="wrap split"><h2>${h.heritageTitle}</h2><div><p class="lead">${h.heritage}</p><a class="link" href="${href('about')}">${t.nav.about}</a></div></div></section>
+<section class="wrap"><div class="row"><h2>${h.refsTitle}</h2><a class="link" href="${href('refs')}">${h.refsLink}</a></div><div class="gallery refs">${h.refs.map(f => ref(f, refCap[f])).join('')}</div></section>
 <section class="wrap split mid">${plan(h.planAlt)}<div><h2>${h.planTitle}</h2><p class="lead">${h.plan}</p></div></section>
 <div class="grey">${process}</div>${band}`,
     stove: service(t.stove) + facts(t.stove) + faq(t.stove) + process + band,
     fireplace: service(t.fireplace) + facts(t.fireplace) + faq(t.fireplace) + process + band,
     care: `${service(r)}<section class="wrap"><div class="pairs">${r.sections.map(([x, y]) => `<div><h2>${x}</h2><p>${y}</p></div>`).join('')}</div></section><section class="grey"><div class="wrap split"><h2>${r.signsTitle}</h2><div><ul class="signs">${r.signs.map(s => `<li>${s}</li>`).join('')}</ul><p class="warn">${r.warn}</p></div></div></section>${band}`,
+    refs: `${head(t.refs)}${t.refs.groups.map(([n, g]) => `<section class="wrap"><h2>${n}</h2><div class="gallery refs">${g.map(([f, c]) => ref(f, c)).join('')}</div></section>`).join('')}${band}`,
     styles: `${head(t.styles)}${t.styles.groups.map(([n, g]) => `<section class="wrap"><h2>${n}</h2><div class="gallery">${g.map(([i, cap]) => fig(i, cap, cap, false, '(min-width:800px) 33vw, 100vw')).join('')}</div></section>`).join('')}${band}`,
     about: `${head(a)}<div class="wide">${fig(a.img, a.alt, '', true, '100vw')}</div><section class="wrap split"><span></span><div class="text">${a.body.map(p => `<p>${p}</p>`).join('')}</div></section>${facts(a)}<section class="grey"><div class="wrap"><h2>${a.valuesTitle}</h2><div class="pairs">${a.values.map(([x, y]) => `<div><h3>${x}</h3><p>${y}</p></div>`).join('')}</div></div></section>${band}`,
     contact: `${head(c)}<section class="wrap split"><div class="places">${site.contacts.map(p => `<div><h2>${c.places[p.key]}</h2><dl><dt>${u.phone}</dt><dd>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : val()}</dd><dt>${u.email}</dt><dd>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : val()}</dd><dt>${u.city}</dt><dd>${val(p.city)}</dd></dl></div>`).join('')}</div>
@@ -65,6 +69,7 @@ function render(t) {
     const alt = L.length > 1 ? L.map(x => `<link rel="alternate" hreflang="${x.lang}" href="${url(x)}">`).join('') : '';
     const langs = L.length > 1 ? `<nav class="langs" aria-label="${u.langNav}">${L.map(x => `<a href="${up}${dir(x)}${x.pages[k]}.html" lang="${x.lang}"${x === t ? ' aria-current="true"' : ''}>${x.label}</a>`).join('')}</nav>` : '';
     const links = Object.entries(t.nav).filter(([n]) => site.photos || n !== 'styles').map(([n, l]) => `<a href="${href(n)}"${n === k ? ' aria-current="page"' : ''}${n === 'contact' ? ' class="btn dark"' : ''}>${l}</a>`).join('');
+    const footLinks = Object.entries({ ...t.nav, imprint: u.imprint, privacy: u.privacy }).filter(([n]) => site.photos || n !== 'styles').map(([n, l]) => `<li><a href="${href(n)}"${n === k ? ' aria-current="page"' : ''}>${l}</a></li>`).join('');
     writeFileSync(`${out}/${dir(t)}${slug}.html`, `<!DOCTYPE html>
 <html lang="${t.lang}">
 <head>
@@ -83,7 +88,7 @@ ${site.draft ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canoni
 <main id="main">
 ${body[k]}
 </main>
-<footer><div class="wrap split"><a class="logo" href="${href('home')}">${mark}<span>falkofen</span></a><div><p>${u.footer}</p>${langs}<nav class="foot">${['imprint', 'privacy'].map(n => `<a href="${href(n)}">${u[n]}</a>`).join('')}</nav></div></div></footer>
+<footer><div class="wrap split"><div><a class="logo" href="${href('home')}">${mark}<span>falkofen</span></a><p>${u.footer}</p>${langs}</div><nav aria-label="${u.footNav}"><ul class="foot">${footLinks}</ul></nav></div></footer>
 <script src="${up}site.js"></script>
 </body>
 </html>
@@ -91,6 +96,6 @@ ${body[k]}
   }
 }
 rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
-cpSync('static', out, { recursive: true, filter: f => site.photos || !/static[\\/]img/.test(f) });
+cpSync('static', out, { recursive: true, filter: f => site.photos || !/static[\\/]img[\\/][^\\/]+\.jpg$/.test(f) });
 for (const t of L) { if (dir(t)) mkdirSync(`${out}/${dir(t)}`); render(t); }
 writeFileSync(`${out}/CNAME`, site.domain + '\n'); writeFileSync(`${out}/.nojekyll`, '');
