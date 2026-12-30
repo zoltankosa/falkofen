@@ -108,9 +108,8 @@ export default {
     title: 'Rólunk – Falkofen', desc: 'Családi kályhás hagyomány Erdélyből és Bécsből.',
     h1: 'Egy mesterség, három vidék', lead: 'Családunkban hagyomány a kályhásság. Bécsben 75, Erdélyben 50, Magyarországon 30 éves múltra tekint vissza.',
     body: ['Erdélyben a kályha a ház szíve: főz, melegít, és köré gyűlik a család. Bécsben a hafnerek, a kályhások a 13. század óta ismertek, és a cserépkályhát a szoba díszévé emelték.', 'A Falkofen ebből az örökségből indul. A formáink egyszerűek, a terveink pontosak, a szerkezet pedig azt a rendet követi, amely régóta működik.', 'Erdélyi csapatunk eddig több mint 150 kályhát épített, és régieket is javít, átrak és felújít. A kályhát az építés előtt méretező programmal is ellenőrzi, hogy jól húzzon és kifűtse a szobát.'],
-    facts: [['75 év', 'kályhás hagyomány Bécsben'], ['50 év', 'kályhás hagyomány Erdélyben'], ['30 év', 'kályhás hagyomány Magyarországon']],
     valuesTitle: 'Amihez tartjuk magunkat',
-    values: [['Pontosság', 'Felmérünk, megtervezzük, és csak utána építünk.'], ['Őszinteség', 'Akkor is szólunk, ha az elképzelés nem fog jól működni.'], ['Átlátható ár', 'Részletes ajánlatot kap, mielőtt bármit aláírna.'], ['5 év garancia', 'Minden általunk épített cserépkályhára és kandallóra 5 év garanciát vállalunk.']],
+    values: [['Pontosság', 'Felmérünk, megtervezzük, és csak utána építünk.'], ['Őszinteség', 'Akkor is szólunk, ha az elképzelés nem fog jól működni.'], ['Átlátható ár', 'Részletes ajánlatot kap, mielőtt bármit aláírna.'], ['Folytonosság', 'Az első konzultációtól a karbantartásig ugyanazokhoz fordulhat.']],
     img: 'zold-nappali', alt: 'Zöld csempés kályha nagy ablakos nappaliban',
   },
   contact: {

@@ -49,18 +49,19 @@ function render(t) {
   const fig = (f, alt, cap = '', eager, sizes) => !site.photos ? drawing(f) : `<figure>${img(f, alt, eager, sizes)}<figcaption>${cap ? `<span>${esc(cap)}</span>` : ''}<small>${esc(u.photo)}: ${credit[f]}</small></figcaption></figure>`;
   const ref = (f, cap) => { const [w, h] = size('ref/' + f); return `<figure><img src="${up}img/ref/${f}.jpg" width="${w}" height="${h}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`; };
   const refCap = Object.fromEntries(t.refs.groups.flatMap(([, g]) => g));
+  const badges = `<section class="wrap badges"><h2>${t.home.badgesTitle}</h2><ul>${t.home.badges.map(b => `<li>${badge(b)}<p>${b[5]}</p></li>`).join('')}</ul></section>`;
   const band = `<section class="band"><div class="wrap split"><h2>${u.band}</h2><div><p>${u.bandText}</p><a class="btn inv" href="${href('contact')}">${u.cta}</a></div></div></section>`;
   const process = `<section class="wrap"><h2>${t.process.title}</h2><ol class="steps">${t.process.steps.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></section>`;
   const head = p => `<section class="wrap split top"><h1>${p.h1}</h1><p class="lead">${p.lead}</p></section>`;
   const service = p => `${head(p)}<div class="wide">${fig(p.img, p.alt, '', true, '100vw')}</div>`;
-  const facts = p => `<section class="wrap"><dl class="facts${p.facts.length === 2 ? ' two' : ''}">${p.facts.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl></section>`;
+  const facts = p => `<section class="wrap"><dl class="facts">${p.facts.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl></section>`;
   const faq = p => `<section class="grey"><div class="wrap split"><h2>${u.faq}</h2><div class="faq">${p.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
   const val = v => v ? esc(v) : `<span class="tbd">${u.tbd}</span>`;
   const h = t.home, c = t.contact, a = t.about, r = t.care, f = c.form;
   const body = {
     home: `<section class="wrap split top hero"><h1>${h.h1}</h1><div><p class="lead">${h.lead}</p><a class="btn" href="${href('contact')}">${u.cta}</a></div></section>
 <div class="wide">${fig('kekeszold-lepcso', h.heroAlt, '', true, '100vw')}</div>
-<section class="wrap badges"><h2>${h.badgesTitle}</h2><ul>${h.badges.map(b => `<li>${badge(b)}<p>${b[5]}</p></li>`).join('')}</ul></section>
+${badges}
 <section class="wrap"><h2>${h.servicesTitle}</h2><div class="cards">${h.services.map(([k, i, n, d, alt]) => `<article>${fig(i, alt, '', false, '(min-width:800px) 33vw, 100vw')}<h3><a href="${href(k)}">${n}</a></h3><p>${d}</p></article>`).join('')}</div></section>
 <section class="black"><div class="wrap split"><h2>${h.heritageTitle}</h2><div><p class="lead">${h.heritage}</p><a class="link" href="${href('about')}">${t.nav.about}</a></div></div></section>
 <section class="wrap"><div class="row"><h2>${h.refsTitle}</h2><a class="link" href="${href('refs')}">${h.refsLink}</a></div><div class="gallery refs">${h.refs.map(f => ref(f, refCap[f])).join('')}</div></section>
@@ -71,7 +72,7 @@ function render(t) {
     care: `${service(r)}<section class="wrap"><div class="pairs">${r.sections.map(([x, y]) => `<div><h2>${x}</h2><p>${y}</p></div>`).join('')}</div></section><section class="grey"><div class="wrap split"><h2>${r.signsTitle}</h2><div><ul class="signs">${r.signs.map(s => `<li>${s}</li>`).join('')}</ul><p class="warn">${r.warn}</p></div></div></section>${band}`,
     refs: `${head(t.refs)}${t.refs.groups.map(([n, g]) => `<section class="wrap"><h2>${n}</h2><div class="gallery refs">${g.map(([f, c]) => ref(f, c)).join('')}</div></section>`).join('')}${band}`,
     styles: `${head(t.styles)}${t.styles.groups.map(([n, g]) => `<section class="wrap"><h2>${n}</h2><div class="gallery">${g.map(([i, cap]) => fig(i, cap, cap, false, '(min-width:800px) 33vw, 100vw')).join('')}</div></section>`).join('')}${band}`,
-    about: `${head(a)}<div class="wide">${fig(a.img, a.alt, '', true, '100vw')}</div><section class="wrap split"><span></span><div class="text">${a.body.map(p => `<p>${p}</p>`).join('')}</div></section>${facts(a)}<section class="grey"><div class="wrap"><h2>${a.valuesTitle}</h2><div class="pairs">${a.values.map(([x, y]) => `<div><h3>${x}</h3><p>${y}</p></div>`).join('')}</div></div></section>${band}`,
+    about: `${head(a)}<div class="wide">${fig(a.img, a.alt, '', true, '100vw')}</div><section class="wrap split"><span></span><div class="text">${a.body.map(p => `<p>${p}</p>`).join('')}</div></section>${badges}<section class="grey"><div class="wrap"><h2>${a.valuesTitle}</h2><div class="pairs">${a.values.map(([x, y]) => `<div><h3>${x}</h3><p>${y}</p></div>`).join('')}</div></div></section>${band}`,
     contact: `${head(c)}<section class="wrap split"><div class="places">${site.contacts.map(p => `<div><h2>${c.places[p.key]}</h2><dl><dt>${u.phone}</dt><dd>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : val()}</dd><dt>${u.email}</dt><dd>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : val()}</dd><dt>${u.city}</dt><dd>${val(p.city)}</dd></dl></div>`).join('')}</div>
 <form id="consult" data-to="${esc(site.formEmail)}" data-subject="${esc(f.subject)}"><label for="f-name">${f.name}</label><input id="f-name" autocomplete="name" required><label for="f-reach">${f.reach}</label><input id="f-reach" required><label for="f-place">${f.place}</label><input id="f-place"><label for="f-topic">${f.topic}</label><select id="f-topic">${f.topics.map(o => `<option>${o}</option>`).join('')}</select><label for="f-msg">${f.msg}</label><textarea id="f-msg" rows="5"></textarea><button class="btn">${f.send}</button><p id="f-note" role="status" data-off="${esc(f.off)}" data-opened="${esc(f.opened)}">${site.formEmail ? f.note : f.off}</p></form></section>`,
     imprint: `${head({ h1: t.imprint.h1, lead: '' })}<section class="wrap"><dl class="rows">${t.imprint.rows.map(x => `<div><dt>${x}</dt><dd>${val()}</dd></div>`).join('')}<div><dt>${t.imprint.host[0]}</dt><dd>${t.imprint.host[1]}</dd></div></dl></section>`,
