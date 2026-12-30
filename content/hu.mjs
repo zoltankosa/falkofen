@@ -36,7 +36,7 @@ export default {
       ['care', 'kek-viragos-reszlet', 'Felújítás és karbantartás', 'Régi kályhák átrakása, javítása és rendszeres ellenőrzése.', 'Fehér csempék kék virágmintával, közelről'],
     ],
     heritageTitle: 'Erdélyből és Bécsből hozott mesterség',
-    heritage: 'Családunkban hagyomány a kályhásság. Az egyik szál Erdélybe, a másik Bécsbe vezet. Ezt a tudást visszük tovább mai tervezéssel, tiszta formákkal és pontos kivitelezéssel.',
+    heritage: 'Családunkban hagyomány a kályhásság. Az egyik szál Erdélybe, a másik Bécsbe vezet. Ezt a tudást visszük tovább mai tervezéssel, tiszta formákkal és pontos kivitelezéssel. Erdélyi csapatunk eddig több mint 150 kályhát épített.',
     planTitle: 'Előbb a terv, aztán a tégla',
     plan: 'Minden kályhát a helyiséghez, a kéményhez és az Ön szokásaihoz tervezünk. A 3D-terven már az építés előtt látja az arányokat, a csempét és a színeket.',
     planAlt: 'Kályha méretezett homlokrajza',
@@ -91,7 +91,8 @@ export default {
   about: {
     title: 'Rólunk – Falkofen', desc: 'Családi kályhás hagyomány Erdélyből és Bécsből.',
     h1: 'Egy mesterség, két vidék', lead: 'Családunkban hagyomány a kályhásság. Gyökerei Erdélybe és Bécsbe vezetnek.',
-    body: ['Erdélyben a kályha a ház szíve: főz, melegít, és köré gyűlik a család. Bécsben a hafnerek, a kályhások a 13. század óta ismertek, és a cserépkályhát a szoba díszévé emelték.', 'A Falkofen ebből a két örökségből indul. A formáink egyszerűek, a terveink pontosak, a szerkezet pedig azt a rendet követi, amely régóta működik.'],
+    body: ['Erdélyben a kályha a ház szíve: főz, melegít, és köré gyűlik a család. Bécsben a hafnerek, a kályhások a 13. század óta ismertek, és a cserépkályhát a szoba díszévé emelték.', 'A Falkofen ebből a két örökségből indul. A formáink egyszerűek, a terveink pontosak, a szerkezet pedig azt a rendet követi, amely régóta működik.', 'Erdélyi csapatunk hét éve tervez és épít cserépkályhákat és kandallókat a helyszínen, és régi kályhákat is javít, átrak és felújít. A kályhát az építés előtt méretező programmal is ellenőrzi, hogy jól húzzon és kifűtse a szobát.'],
+    facts: [['150+', 'kályhát épített eddig erdélyi csapatunk'], ['7 év', 'tapasztalat az erdélyi csapatnál']],
     valuesTitle: 'Amihez tartjuk magunkat',
     values: [['Pontosság', 'Felmérünk, megtervezzük, és csak utána építünk.'], ['Őszinteség', 'Akkor is szólunk, ha az elképzelés nem fog jól működni.'], ['Átlátható ár', 'Részletes ajánlatot kap, mielőtt bármit aláírna.'], ['Folytonosság', 'Az első konzultációtól a karbantartásig ugyanazokhoz fordulhat.']],
     img: 'zold-nappali', alt: 'Zöld csempés kályha nagy ablakos nappaliban',

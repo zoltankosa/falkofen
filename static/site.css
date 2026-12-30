@@ -50,3 +50,4 @@ input,select,textarea{font:inherit;width:100%;min-height:48px;padding:11px 12px;
 .rows{margin:0}.rows div{display:grid;gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}@media(min-width:600px){.rows div{grid-template-columns:240px minmax(0,1fr)}}
 footer{background:var(--ink);color:#fff;padding-block:56px}footer a{color:#fff}.foot,.langs{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:16px}.foot a,.langs a{padding:10px 0}.band+footer{border-top:0}
 .draw svg{width:100%;height:auto}.wide .draw svg{height:clamp(300px,56vw,680px)}.cards .draw svg{aspect-ratio:4/5}@media(max-width:559px){.cards .draw svg{aspect-ratio:4/3}}
+@media(min-width:800px){.facts.two{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(28px,5vw,80px)}}.split+.wrap:has(.facts){padding-top:0}
