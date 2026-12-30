@@ -29,6 +29,13 @@ export default {
     h1: 'Kályha. Pontosan megépítve.',
     lead: 'Cserépkályhákat és kandallókat tervezünk, építünk, újítunk fel és tartunk karban.',
     heroAlt: 'Sötét kékeszöld csempés kályha lépcső alatt, égő tűzzel',
+    badgesTitle: 'Miért bízhat bennünk?',
+    // [forma, nagy szöveg, alatta, felső körív, alsó körív, magyarázat]
+    badges: [
+      ['seal', '5 év', 'garancia', 'Falkofen', 'kályhára és kandallóra', 'Minden általunk épített kályhára és kandallóra.'],
+      ['ring', '75 év', 'hagyomány', 'Bécs · Erdély · Magyarország', 'családi mesterség', 'Bécsben 75, Erdélyben 50, Magyarországon 30 év.'],
+      ['tile', '150+', 'kályha', 'megtervezve és megépítve', 'erdélyi csapatunk', 'Ennyit épített eddig erdélyi csapatunk.'],
+    ],
     servicesTitle: 'Amiben segítünk',
     services: [
       ['stove', 'zold-mazas', 'Cserépkályha', 'Lassan, egyenletesen adja le a meleget, akár fél napig azután is, hogy a tűz kialudt.', 'Zöld mázas cserépkályha világos szobában'],

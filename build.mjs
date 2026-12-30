@@ -29,6 +29,19 @@ const scenes = {
 };
 const sceneOf = { 'kekeszold-lepcso': 'fireplace', 'feher-sarkos': 'fireplace', 'szurke-sipos': 'fireplace', 'zold-mazas': 'stove', 'telikert-zold': 'stove', 'zold-nappali': 'stove', 'kek-viragos': 'care', 'kek-viragos-reszlet': 'care' };
 const drawing = f => `<figure class="draw"><svg viewBox="0 0 1280 680" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${scenes[sceneOf[f]]}</svg></figure>`;
+// Bizalmi pecsétek: saját állítások, nem külső díjak
+let bid = 0;
+export const badge = ([shape, big, small, top, bottom]) => {
+  const id = 'b' + ++bid, P = (r, a) => `${(120 + r * Math.cos(a)).toFixed(1)} ${(120 + r * Math.sin(a)).toFixed(1)}`;
+  const n = 36, scallop = Array.from({ length: n * 2 }, (_, i) => P(i % 2 ? 109 : 118, i * Math.PI / n)).join('L');
+  const [bg, fg, ac] = { seal: ['#d7301f', '#fff', '#fff'], ring: ['#111315', '#fff', '#d7301f'], tile: ['#fff', '#111315', '#d7301f'] }[shape];
+  const base = { seal: `<path d="M${scallop}z" fill="${bg}"/>`,
+    ring: `<circle cx="120" cy="120" r="118" fill="${bg}"/><circle cx="120" cy="120" r="111" fill="none" stroke="${fg}" stroke-width="2"/>`,
+    tile: `<circle cx="120" cy="120" r="115" fill="${bg}" stroke="${fg}" stroke-width="6"/>` }[shape];
+  const mark = (x, y, s, c, hot) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0h34v34H0zM38 0h54v34H38zM0 38h34v34H0zM0 76h34v34H0z" fill="${c}"/><path d="M38 38h34v34H38z" fill="${hot}"/></g>`;
+  const dot = x => `<path d="M${x - 4} 116h8v8h-8z" fill="${ac}"/>`;
+  return `<svg class="badge" viewBox="0 0 240 240" role="img" aria-label="${esc(`${big} ${small}`)}" font-family="'Inter Tight',system-ui,sans-serif"><defs><path id="${id}t" d="M32 120a88 88 0 0 1 176 0"/><path id="${id}b" d="M22 120a98 98 0 0 0 196 0"/></defs>${base}<circle cx="120" cy="120" r="76" fill="none" stroke="${fg}" stroke-width="2"/><g fill="${fg}" text-anchor="middle"><g font-size="14.5" font-weight="600" letter-spacing=".3"><text><textPath href="#${id}t" startOffset="50%">${esc(top)}</textPath></text><text><textPath href="#${id}b" startOffset="50%">${esc(bottom)}</textPath></text></g><text x="120" y="138" font-size="50" font-weight="700" letter-spacing="-2">${esc(big)}</text><text x="120" y="162" font-size="20" font-weight="600" letter-spacing="-.3">${esc(small)}</text></g>${dot(27)}${dot(213)}${mark(109.5, 62, .23, fg, shape === 'seal' ? '#111315' : '#d7301f')}</svg>`;
+};
 function render(t) {
   const up = t === L[0] ? '' : '../', u = t.ui;
   const href = k => t.pages[k] + '.html';
@@ -47,6 +60,7 @@ function render(t) {
   const body = {
     home: `<section class="wrap split top hero"><h1>${h.h1}</h1><div><p class="lead">${h.lead}</p><a class="btn" href="${href('contact')}">${u.cta}</a></div></section>
 <div class="wide">${fig('kekeszold-lepcso', h.heroAlt, '', true, '100vw')}</div>
+<section class="wrap badges"><h2>${h.badgesTitle}</h2><ul>${h.badges.map(b => `<li>${badge(b)}<p>${b[5]}</p></li>`).join('')}</ul></section>
 <section class="wrap"><h2>${h.servicesTitle}</h2><div class="cards">${h.services.map(([k, i, n, d, alt]) => `<article>${fig(i, alt, '', false, '(min-width:800px) 33vw, 100vw')}<h3><a href="${href(k)}">${n}</a></h3><p>${d}</p></article>`).join('')}</div></section>
 <section class="black"><div class="wrap split"><h2>${h.heritageTitle}</h2><div><p class="lead">${h.heritage}</p><a class="link" href="${href('about')}">${t.nav.about}</a></div></div></section>
 <section class="wrap"><div class="row"><h2>${h.refsTitle}</h2><a class="link" href="${href('refs')}">${h.refsLink}</a></div><div class="gallery refs">${h.refs.map(f => ref(f, refCap[f])).join('')}</div></section>
