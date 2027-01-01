@@ -60,7 +60,7 @@ ${badges}
     refs: `${head(t.refs)}${t.refs.groups.map(([n, g]) => `<section class="wrap"><h2>${n}</h2><div class="gallery refs">${g.map(([f, c]) => ref(f, c)).join('')}</div></section>`).join('')}${band}`,
     styles: `${head(t.styles)}${t.styles.groups.map(([n, g]) => `<section class="wrap"><h2>${n}</h2><div class="gallery">${g.map(([i, cap]) => fig(i, cap, cap, false, '(min-width:800px) 33vw, 100vw')).join('')}</div></section>`).join('')}${band}`,
     about: `${head(a)}<div class="wide">${fig(a.img, a.alt, '', true, '100vw')}</div><section class="wrap split"><span></span><div class="text">${a.body.map(p => `<p>${p}</p>`).join('')}</div></section>${badges}<section class="grey"><div class="wrap"><h2>${a.valuesTitle}</h2><div class="pairs">${a.values.map(([x, y]) => `<div><h3>${x}</h3><p>${y}</p></div>`).join('')}</div></div></section>${band}`,
-    contact: `${head(c)}<section class="wrap split"><div class="places">${site.contacts.map(p => `<div><h2>${c.places[p.key]}</h2><dl><dt>${u.phone}</dt><dd>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : val()}</dd><dt>${u.email}</dt><dd>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : val()}</dd><dt>${u.city}</dt><dd>${val(p.city)}</dd></dl></div>`).join('')}</div>
+    contact: `${head(c)}<section class="wrap split"><div class="places">${(c.order ?? site.contacts.map(p => p.key)).map(n => site.contacts.find(p => p.key === n)).map(p => `<div><h2>${c.places[p.key]}</h2><dl><dt>${u.phone}</dt><dd>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : val()}</dd><dt>${u.email}</dt><dd>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : val()}</dd><dt>${u.city}</dt><dd>${val(p.city)}</dd></dl></div>`).join('')}</div>
 <form id="consult" data-to="${esc(site.formEmail)}" data-subject="${esc(f.subject)}"><label for="f-name">${f.name}</label><input id="f-name" autocomplete="name" required><label for="f-reach">${f.reach}</label><input id="f-reach" required><label for="f-place">${f.place}</label><input id="f-place"><label for="f-topic">${f.topic}</label><select id="f-topic">${f.topics.map(o => `<option>${o}</option>`).join('')}</select><label for="f-msg">${f.msg}</label><textarea id="f-msg" rows="5"></textarea><button class="btn">${f.send}</button><p id="f-note" role="status" data-off="${esc(f.off)}" data-opened="${esc(f.opened)}">${site.formEmail ? f.note : f.off}</p></form></section>`,
     imprint: `${head({ h1: t.imprint.h1, lead: '' })}<section class="wrap"><dl class="rows">${t.imprint.rows.map(x => `<div><dt>${x}</dt><dd>${val()}</dd></div>`).join('')}<div><dt>${t.imprint.host[0]}</dt><dd>${t.imprint.host[1]}</dd></div></dl></section>`,
     privacy: `${head({ h1: t.privacy.h1, lead: '' })}<section class="wrap text">${t.privacy.body.map(p => `<p>${p}</p>`).join('')}</section>`,
@@ -68,8 +68,8 @@ ${badges}
   for (const [k, slug] of Object.entries(t.pages)) {
     if (k === 'styles' && !site.photos) continue; // képgaléria csak fotókkal
     const m = t[k], url = x => `https://${site.domain}/${dir(x)}${x.pages[k] === 'index' ? '' : x.pages[k] + '.html'}`;
-    const alt = L.length > 1 ? L.map(x => `<link rel="alternate" hreflang="${x.lang}" href="${url(x)}">`).join('') : '';
-    const langs = L.length > 1 ? `<nav class="langs" aria-label="${u.langNav}">${L.map(x => `<a href="${up}${dir(x)}${x.pages[k]}.html" lang="${x.lang}"${x === t ? ' aria-current="true"' : ''}>${x.label}</a>`).join('')}</nav>` : '';
+    const alt = L.length > 1 ? L.map(x => `<link rel="alternate" hreflang="${x.lang}" href="${url(x)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${url(L[0])}">` : '';
+    const langs = L.length > 1 ? `<nav class="langs" aria-label="${u.langNav}">${L.map(x => `<a href="${up}${dir(x)}${x.pages[k]}.html" lang="${x.lang}" hreflang="${x.lang}"${x === t ? ' aria-current="true"' : ''}>${x.label}</a>`).join('')}</nav>` : '';
     const links = Object.entries(t.nav).filter(([n]) => site.photos || n !== 'styles').map(([n, l]) => `<a href="${href(n)}"${n === k ? ' aria-current="page"' : ''}${n === 'contact' ? ' class="btn dark"' : ''}>${l}</a>`).join('');
     const footLinks = Object.entries({ ...t.nav, imprint: u.imprint, privacy: u.privacy }).filter(([n]) => site.photos || n !== 'styles').map(([n, l]) => `<li><a href="${href(n)}"${n === k ? ' aria-current="page"' : ''}>${l}</a></li>`).join('');
     writeFileSync(`${out}/${dir(t)}${slug}.html`, `<!DOCTYPE html>
@@ -86,7 +86,7 @@ ${site.draft ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canoni
 </head>
 <body>
 <a class="skip" href="#main">${u.skip}</a>
-<header><div class="wrap bar"><a class="logo" href="${href('home')}">${mark}<span>falkofen</span></a><nav class="links" aria-label="${u.mainNav}">${links}</nav><details class="menu"><summary>${u.menu}</summary><nav aria-label="${u.mainNav}">${links}</nav></details></div></header>
+<header>${langs ? `<div class="wrap tongue">${langs}</div>` : ''}<div class="wrap bar"><a class="logo" href="${href('home')}">${mark}<span>falkofen</span></a><nav class="links" aria-label="${u.mainNav}">${links}</nav><details class="menu"><summary>${u.menu}</summary><nav aria-label="${u.mainNav}">${links}</nav></details></div></header>
 <main id="main">
 ${body[k]}
 </main>

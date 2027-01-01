@@ -4,7 +4,7 @@ export const site = {
   domain: 'falkofen.eu',
   draft: true,            // true: a keresők nem indexelik. Élesítéskor: false
   photos: true,           // false: rajzok a gyártói fotók helyett, Stílusok oldal nélkül
-  languages: ['hu'],      // később: ['hu', 'ro', 'en', 'de'] (content/ro.mjs stb.)
+  languages: ['hu', 'ro', 'en', 'de'], // az első nyelv a főoldal, a többi almappába kerül
   formEmail: '',          // ide érkeznek a konzultációkérések
   contacts: [
     { key: 'hu', phone: '', email: '', city: '' },

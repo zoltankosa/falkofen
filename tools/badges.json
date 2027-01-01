@@ -2,4 +2,16 @@
  {"id":"garancia","glaze":"red","big":"5","small":"év garancia","top":"KÁLYHÁRA ÉS KANDALLÓRA","bottom":"FALKOFEN","icon":"flame"},
  {"id":"hagyomany","glaze":"black","big":"75","small":"év hagyomány","top":"BÉCS · ERDÉLY · MAGYARORSZÁG","bottom":"CSALÁDI MESTERSÉG","icon":"tower"},
  {"id":"kalyhak","glaze":"white","big":"150+","small":"megépített kályha","top":"TERVEZVE ÉS MEGÉPÍTVE","bottom":"ERDÉLYI CSAPATUNK","icon":"stove"}
+],"ro":[
+ {"id":"garancia","glaze":"red","big":"5","small":"ani garanție","top":"PENTRU SOBE ȘI ȘEMINEE","bottom":"FALKOFEN","icon":"flame"},
+ {"id":"hagyomany","glaze":"black","big":"75","small":"de ani de tradiție","top":"VIENA · TRANSILVANIA · UNGARIA","bottom":"MEȘTEȘUG DE FAMILIE","icon":"tower"},
+ {"id":"kalyhak","glaze":"white","big":"150+","small":"sobe construite","top":"PROIECTATE ȘI CONSTRUITE","bottom":"ECHIPA DIN TRANSILVANIA","icon":"stove"}
+],"en":[
+ {"id":"garancia","glaze":"red","big":"5","small":"year warranty","top":"ON STOVES AND FIREPLACES","bottom":"FALKOFEN","icon":"flame"},
+ {"id":"hagyomany","glaze":"black","big":"75","small":"years of tradition","top":"VIENNA · TRANSYLVANIA · HUNGARY","bottom":"A FAMILY CRAFT","icon":"tower"},
+ {"id":"kalyhak","glaze":"white","big":"150+","small":"stoves built","top":"DESIGNED AND BUILT","bottom":"OUR TRANSYLVANIAN TEAM","icon":"stove"}
+],"de":[
+ {"id":"garancia","glaze":"red","big":"5","small":"Jahre Garantie","top":"AUF ÖFEN UND KAMINE","bottom":"FALKOFEN","icon":"flame"},
+ {"id":"hagyomany","glaze":"black","big":"75","small":"Jahre Tradition","top":"WIEN · SIEBENBÜRGEN · UNGARN","bottom":"FAMILIENHANDWERK","icon":"tower"},
+ {"id":"kalyhak","glaze":"white","big":"150+","small":"gebaute Öfen","top":"GEPLANT UND GEBAUT","bottom":"TEAM SIEBENBÜRGEN","icon":"stove"}
 ]}
